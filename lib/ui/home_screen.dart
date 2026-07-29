@@ -86,21 +86,26 @@ class _Logo extends StatelessWidget {
         border: Border.all(color: DeduxColors.gold, width: 2),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('🔍', style: TextStyle(fontSize: 30)),
-          const SizedBox(width: 10),
-          Text(
-            'DEDUX',
-            style: TextStyle(
-              color: DeduxColors.ink,
-              fontSize: 46,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 4,
+      // 46px + letterSpacing 4 のロゴは iPhone 幅で 4px はみ出す。
+      // 文字拡大時も含めて必ず収まるよう縮小許容にする。
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('🔍', style: TextStyle(fontSize: 30)),
+            const SizedBox(width: 10),
+            Text(
+              'DEDUX',
+              style: TextStyle(
+                color: DeduxColors.ink,
+                fontSize: 46,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 4,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

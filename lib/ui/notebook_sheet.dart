@@ -35,6 +35,7 @@ class NotebookSheet extends StatelessWidget {
                           fontSize: 18, fontWeight: FontWeight.w800)),
                   const Spacer(),
                   IconButton(
+      tooltip: '閉じる',
                     icon: const Icon(Icons.close),
                     onPressed: () => Navigator.of(context).pop(),
                   ),

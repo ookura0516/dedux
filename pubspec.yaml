@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 2.5.0+2500
 
 environment:
   sdk: ^3.11.4
@@ -28,6 +28,25 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  # >>> ookura-core managed (okr) — 手編集禁止
+  ookura_foundation:
+    path: ../ookura_core/packages/ookura_foundation
+  ookura_remote:
+    path: ../ookura_core/packages/ookura_remote
+  ookura_settings:
+    path: ../ookura_core/packages/ookura_settings
+  ookura_promo:
+    path: ../ookura_core/packages/ookura_promo
+  ookura_review:
+    path: ../ookura_core/packages/ookura_review
+  ookura_backup:
+    path: ../ookura_core/packages/ookura_backup
+  ookura_streak:
+    path: ../ookura_core/packages/ookura_streak
+  # <<< ookura-core managed
+  ookura_charts:
+    path: ../ookura_core/packages/ookura_charts
+
   flutter:
     sdk: flutter
 
@@ -38,6 +57,9 @@ dependencies:
   shared_preferences: ^2.3.2
 
 dev_dependencies:
+  # Accessibility guideline harness (contrast / tap targets / text scale / RTL / iPad).
+  ookura_a11y:
+    path: ../ookura_core/packages/ookura_a11y
   flutter_test:
     sdk: flutter
 
